@@ -1,10 +1,20 @@
 Rails.application.routes.draw do
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  namespace :api do
+    post "auth/register", to: "auth#register"
+    post "auth/login",    to: "auth#login"
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+    resources :save_slots
+    get  "world_positions",     to: "world_positions#index"
+    get  "world_positions/:id", to: "world_positions#show"
+    put  "world_position",      to: "world_positions#update"
+
+    resources :dungeon_instances, only: [ :index, :show, :create, :update ]
+
+    get  "chat", to: "chat#index"
+    post "chat", to: "chat#create"
+
+    resources :trades, only: [ :index, :create, :update ]
+  end
+
   get "up" => "rails/health#show", as: :rails_health_check
-
-  # Defines the root path route ("/")
-  # root "posts#index"
 end
